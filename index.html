@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Portfolio Review Checklist — FUTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F3EC;
+    --blueprint-deep:#132A42;
+    --blueprint-mid:#1C3E5E;
+    --grid-line:rgba(245,243,236,0.07);
+    --grid-line-strong:rgba(245,243,236,0.14);
+    --accent:#E8A33D;
+    --accent-dim:#C4841F;
+    --ink:#132A42;
+    --muted:#8FA8C2;
+    --line:#C7C1B2;
+    --good:#3E8F5C;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--blueprint-deep);
+    color:var(--paper);
+    font-family:'IBM Plex Sans',sans-serif;
+    min-height:100vh;
+    padding:14px 12px 110px;
+  }
+  .wrap{max-width:520px; margin:0 auto;}
+
+  header{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    margin-bottom:14px; gap:10px;
+  }
+  header h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:17px; font-weight:700; margin:0 0 2px; line-height:1.25;
+  }
+  header .sub{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted);}
+  .tally{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    background:var(--blueprint-mid);
+    border:1px solid var(--grid-line-strong);
+    padding:6px 10px;
+    text-align:center;
+    white-space:nowrap;
+    flex:none;
+  }
+  .tally b{display:block; font-size:16px; color:var(--accent); font-family:'Space Grotesk',sans-serif;}
+
+  .card{
+    background:var(--paper); color:var(--ink);
+    border:1.5px solid var(--grid-line-strong);
+    padding:14px 14px 12px;
+    margin-bottom:10px;
+  }
+  .field{margin-bottom:12px;}
+  .field:last-child{margin-bottom:0;}
+  .field label{
+    display:block; font-size:11px; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.04em;
+    color:#5E7B99; margin-bottom:6px;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .field input[type=text], .field input[type=date]{
+    width:100%; border:1.3px solid var(--line); padding:11px 12px;
+    font-size:15px; font-family:'IBM Plex Sans',sans-serif; background:#fff; color:var(--ink);
+  }
+  .row2{display:flex; gap:8px;}
+  .row2 .field{flex:1;}
+
+  .chip-row{display:flex; flex-wrap:wrap; gap:7px;}
+  .chip{
+    flex:1; min-width:70px; text-align:center;
+    border:1.3px solid var(--line); padding:10px 6px;
+    font-size:13px; font-weight:500; cursor:pointer; background:#fff; user-select:none;
+  }
+  .chip.sel{background:var(--ink); border-color:var(--ink); color:var(--paper);}
+
+  .crit-card{background:var(--paper); color:var(--ink); border:1.5px solid var(--grid-line-strong); margin-bottom:10px;}
+  .crit-head{padding:13px 14px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .crit-num{font-family:'IBM Plex Mono',monospace; color:var(--accent-dim); font-weight:700; margin-right:6px;}
+  .crit-title{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14.5px;}
+  .crit-toggle{font-size:11px; color:#7A8D9F; font-family:'IBM Plex Mono',monospace; flex:none;}
+  .crit-desc{
+    max-height:0; overflow:hidden; transition:max-height .2s ease;
+    font-size:12.5px; color:#4A5F73; line-height:1.5; padding:0 14px;
+  }
+  .crit-desc.open{max-height:260px; padding:0 14px 10px;}
+  .crit-body{padding:0 14px 14px;}
+
+  .rate-row{display:flex; gap:5px; margin-bottom:8px;}
+  .rate-btn{
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    padding:9px 3px; min-height:56px;
+    border:1.5px solid var(--line); background:#fff; cursor:pointer; color:var(--ink);
+    text-align:center;
+  }
+  .rate-btn .n{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; color:var(--accent-dim); line-height:1;}
+  .rate-btn .lbl{font-family:'IBM Plex Sans',sans-serif; font-weight:500; font-size:9.5px; line-height:1.15;}
+  .rate-btn.sel{background:var(--accent); border-color:var(--accent-dim); color:var(--ink);}
+  .rate-btn.sel .n{color:var(--ink);}
+  .rate-caps{display:none;}
+
+  .remark-toggle{
+    font-size:12px; color:var(--accent-dim); font-family:'IBM Plex Mono',monospace;
+    cursor:pointer; margin-top:4px; display:inline-block;
+  }
+  .remark-box{display:none; margin-top:8px;}
+  .remark-box.open{display:block;}
+  .remark-box textarea{
+    width:100%; border:1.3px solid var(--line); padding:9px 10px; font-size:13.5px;
+    font-family:'IBM Plex Sans',sans-serif; min-height:60px; resize:vertical; background:#fff; color:var(--ink);
+  }
+
+  .overall-card{background:var(--blueprint-mid); border:1.5px solid var(--accent-dim); padding:14px;}
+  .overall-card label{color:var(--accent); font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; display:block; margin-bottom:8px;}
+  .overall-card .rate-btn{background:var(--blueprint-deep); border-color:var(--grid-line-strong); color:var(--paper);}
+  .overall-card .rate-btn .n{color:var(--accent);}
+  .overall-card .rate-btn.sel{background:var(--accent); border-color:var(--accent); color:var(--blueprint-deep);}
+  .overall-card .rate-btn.sel .n{color:var(--blueprint-deep);}
+
+  .actionbar{
+    position:fixed; left:0; right:0; bottom:0;
+    background:var(--blueprint-deep); border-top:1.5px solid var(--grid-line-strong);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  }
+  .actionbar .wrap{max-width:520px; margin:0 auto;}
+  .save-btn{
+    width:100%; padding:15px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15.5px;
+    background:var(--accent); color:var(--blueprint-deep); border:none; cursor:pointer;
+  }
+  .save-btn:disabled{background:#5A6B7C; color:#9FB4C8; cursor:not-allowed;}
+  .status-line{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--muted); text-align:center; margin-top:6px;}
+  .toast{
+    position:fixed; top:14px; left:50%; transform:translateX(-50%) translateY(-60px);
+    background:var(--good); color:#fff; padding:10px 18px; font-size:13px; font-weight:600;
+    font-family:'IBM Plex Sans',sans-serif; z-index:50; transition:transform .25s ease; white-space:nowrap;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Studio Portfolio<br>Review Checklist</h1>
+      <div class="sub">GRAPHIC THINKING SKILLS · FUTA</div>
+    </div>
+    <div class="tally"><b id="tallyNum">0</b>REVIEWED<br>TODAY</div>
+  </header>
+
+  <div class="card">
+    <div class="row2">
+      <div class="field">
+        <label>Reviewer</label>
+        <input type="text" id="reviewer" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label>Date</label>
+        <input type="date" id="reviewDate">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label>Student Code</label>
+      <input type="text" id="studentCode" placeholder="e.g. ARC/20/xxxx" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Level of Study</label>
+      <div class="chip-row" id="levelChips">
+        <div class="chip" data-val="100L">100L</div>
+        <div class="chip" data-val="200L">200L</div>
+        <div class="chip" data-val="300L">300L</div>
+        <div class="chip" data-val="400L">400L</div>
+        <div class="chip" data-val="500L">500L</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Mode of Entry</label>
+      <div class="chip-row" id="moeChips">
+        <div class="chip" data-val="UTME (Year 1 entry)">UTME</div>
+        <div class="chip" data-val="Direct Entry (Year 2 entry)">Direct Entry</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="criteriaContainer"></div>
+
+  <div class="overall-card">
+    <label>Overall Portfolio Rating</label>
+    <div class="rate-row" id="overallRow"></div>
+    <div class="rate-caps"><span>Inadequate</span><span>Exemplary</span></div>
+  </div>
+</div>
+
+<div class="actionbar">
+  <div class="wrap">
+    <button class="save-btn" id="saveBtn" disabled>Save &amp; Review Next →</button>
+    <div class="status-line" id="statusLine">Fill in student code, level, mode of entry and all ratings</div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved ✓</div>
+
+<script>
+const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSfGSFdk4Df3Z13JCTNSs94IqSngDqK-2tfmqOqSrHwJsf921A/formResponse";
+
+const ENTRY = {
+  studentCode: "502963021",
+  level: "1911094855",
+  modeOfEntry: "2011989940",
+  reviewer: "642714927",
+  date: "425514584",
+  crit: [
+    { rating: "511500447", remarks: "1486916748" },
+    { rating: "110930584", remarks: "879097633" },
+    { rating: "937285601", remarks: "164118689" },
+    { rating: "1209790931", remarks: "945025316" },
+    { rating: "913674946", remarks: "20795857" },
+    { rating: "775812867", remarks: "1474252277" }
+  ],
+  overall: "831673503"
+};
+
+const RATING_LABELS = ["Inadequate", "Developing", "Moderate", "Proficient", "Exemplary"];
+
+const CRITERIA = [
+  { title: "Graphic Diversity", desc: "Range of graphic tools used across the portfolio — freehand sketches, bubble diagrams, concept diagrams, flow charts, perspective drawings, orthographic projections, physical model documentation, and digital representations." },
+  { title: "Graphic Complexity", desc: "Spatial and compositional sophistication in manually produced work — accuracy of perspectives, expressiveness of ideation sketches, quality of spatial articulation in concept drawings." },
+  { title: "Conceptual–Graphic Integration", desc: "Degree to which graphic tools are used generatively — to explore and develop ideas rather than just to illustrate decisions already made. This is the clearest indicator of actual graphic thinking, as distinct from draftsmanship." },
+  { title: "Digital–Manual Balance", desc: "Proportion and sequencing of manual vs. digital work across the portfolio. Does hand sketching dominate early ideation, with digital tools applied in later development and documentation? Or has digital production displaced exploratory drawing?" },
+  { title: "Communicative Clarity", desc: "How effectively the portfolio communicates the student's design intentions, spatial concepts, and development process to an external viewer — regardless of the tools used." },
+  { title: "Progressive Development", desc: "Evidence of improvement in graphic communication quality across different projects or stages within the portfolio — showing iterative growth in skill and confidence, not just a uniform level of output." }
+];
+
+let state = {
+  studentCode: "", level: "", modeOfEntry: "",
+  crit: CRITERIA.map(()=>({rating:null, remarks:""})),
+  overall: null
+};
+
+// ---- Persisted reviewer/date + tally ----
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+
+function loadPersisted(){
+  const reviewer = localStorage.getItem('prc_reviewer') || '';
+  document.getElementById('reviewer').value = reviewer;
+  document.getElementById('reviewDate').value = localStorage.getItem('prc_date') || todayStr();
+
+  const tallyDate = localStorage.getItem('prc_tally_date');
+  const tally = (tallyDate === todayStr()) ? parseInt(localStorage.getItem('prc_tally_count')||'0',10) : 0;
+  document.getElementById('tallyNum').textContent = tally;
+  if(tallyDate !== todayStr()){
+    localStorage.setItem('prc_tally_date', todayStr());
+    localStorage.setItem('prc_tally_count', '0');
+  }
+}
+
+function bumpTally(){
+  const n = parseInt(localStorage.getItem('prc_tally_count')||'0',10) + 1;
+  localStorage.setItem('prc_tally_count', String(n));
+  localStorage.setItem('prc_tally_date', todayStr());
+  document.getElementById('tallyNum').textContent = n;
+}
+
+document.getElementById('reviewer').addEventListener('input', e=>{
+  localStorage.setItem('prc_reviewer', e.target.value);
+  validate();
+});
+document.getElementById('reviewDate').addEventListener('change', e=>{
+  localStorage.setItem('prc_date', e.target.value);
+});
+
+// ---- Draft autosave (survives phone lock / accidental refresh) ----
+function saveDraft(){
+  localStorage.setItem('prc_draft', JSON.stringify(state));
+}
+function loadDraft(){
+  try{
+    const d = JSON.parse(localStorage.getItem('prc_draft'));
+    if(d) state = d;
+  }catch(e){}
+}
+
+// ---- Level / Mode of Entry chips ----
+function setupChips(containerId, key){
+  document.getElementById(containerId).querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      document.getElementById(containerId).querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));
+      chip.classList.add('sel');
+      state[key] = chip.dataset.val;
+      saveDraft(); validate();
+    });
+  });
+}
+setupChips('levelChips','level');
+setupChips('moeChips','modeOfEntry');
+
+document.getElementById('studentCode').addEventListener('input', e=>{
+  state.studentCode = e.target.value;
+  saveDraft(); validate();
+});
+
+// ---- Render criteria cards ----
+const container = document.getElementById('criteriaContainer');
+CRITERIA.forEach((c, i)=>{
+  const card = document.createElement('div');
+  card.className = 'crit-card';
+  card.innerHTML = `
+    <div class="crit-head" data-idx="${i}">
+      <div><span class="crit-num">${i+1}.</span><span class="crit-title">${c.title}</span></div>
+      <div class="crit-toggle" id="toggle-${i}">details ▴</div>
+    </div>
+    <div class="crit-desc open" id="desc-${i}">${c.desc}</div>
+    <div class="crit-body">
+      <div class="rate-row" id="rate-${i}"></div>
+      <div class="remark-toggle" id="remarkToggle-${i}">+ add remark</div>
+      <div class="remark-box" id="remarkBox-${i}">
+        <textarea id="remarkText-${i}" placeholder="Optional notes..."></textarea>
+      </div>
+    </div>
+  `;
+  container.appendChild(card);
+
+  card.querySelector('.crit-head').addEventListener('click', ()=>{
+    document.getElementById(`desc-${i}`).classList.toggle('open');
+    const open = document.getElementById(`desc-${i}`).classList.contains('open');
+    document.getElementById(`toggle-${i}`).textContent = open ? 'details ▴' : 'details ▾';
+  });
+
+  const rateRow = document.getElementById(`rate-${i}`);
+  for(let n=1;n<=5;n++){
+    const btn = document.createElement('div');
+    btn.className = 'rate-btn';
+    btn.innerHTML = `<span class="n">${n}</span><span class="lbl">${RATING_LABELS[n-1]}</span>`;
+    btn.addEventListener('click', ()=>{
+      rateRow.querySelectorAll('.rate-btn').forEach(b=>b.classList.remove('sel'));
+      btn.classList.add('sel');
+      state.crit[i].rating = n;
+      saveDraft(); validate();
+    });
+    rateRow.appendChild(btn);
+  }
+
+  document.getElementById(`remarkToggle-${i}`).addEventListener('click', ()=>{
+    const box = document.getElementById(`remarkBox-${i}`);
+    box.classList.toggle('open');
+    document.getElementById(`remarkToggle-${i}`).textContent = box.classList.contains('open') ? '– hide remark' : '+ add remark';
+    if(box.classList.contains('open')) document.getElementById(`remarkText-${i}`).focus();
+  });
+  document.getElementById(`remarkText-${i}`).addEventListener('input', e=>{
+    state.crit[i].remarks = e.target.value;
+    saveDraft();
+  });
+});
+
+// ---- Overall rating ----
+const overallRow = document.getElementById('overallRow');
+for(let n=1;n<=5;n++){
+  const btn = document.createElement('div');
+  btn.className = 'rate-btn';
+  btn.innerHTML = `<span class="n">${n}</span><span class="lbl">${RATING_LABELS[n-1]}</span>`;
+  btn.addEventListener('click', ()=>{
+    overallRow.querySelectorAll('.rate-btn').forEach(b=>b.classList.remove('sel'));
+    btn.classList.add('sel');
+    state.overall = n;
+    saveDraft(); validate();
+  });
+  overallRow.appendChild(btn);
+}
+
+// ---- Validation ----
+function validate(){
+  const ok = state.studentCode.trim() !== '' &&
+             state.level !== '' &&
+             state.modeOfEntry !== '' &&
+             state.crit.every(c=>c.rating !== null) &&
+             state.overall !== null;
+  document.getElementById('saveBtn').disabled = !ok;
+  document.getElementById('statusLine').textContent = ok
+    ? 'Ready to save'
+    : 'Fill in student code, level, mode of entry and all ratings';
+  return ok;
+}
+
+// ---- Restore draft into UI on load ----
+function restoreUI(){
+  document.getElementById('studentCode').value = state.studentCode || '';
+  if(state.level){
+    document.querySelectorAll('#levelChips .chip').forEach(c=>{
+      if(c.dataset.val === state.level) c.classList.add('sel');
+    });
+  }
+  if(state.modeOfEntry){
+    document.querySelectorAll('#moeChips .chip').forEach(c=>{
+      if(c.dataset.val === state.modeOfEntry) c.classList.add('sel');
+    });
+  }
+  state.crit.forEach((c,i)=>{
+    if(c.rating){
+      document.querySelectorAll(`#rate-${i} .rate-btn`)[c.rating-1].classList.add('sel');
+    }
+    if(c.remarks){
+      document.getElementById(`remarkText-${i}`).value = c.remarks;
+      document.getElementById(`remarkBox-${i}`).classList.add('open');
+      document.getElementById(`remarkToggle-${i}`).textContent = '– hide remark';
+    }
+  });
+  if(state.overall){
+    document.querySelectorAll('#overallRow .rate-btn')[state.overall-1].classList.add('sel');
+  }
+}
+
+function resetForm(){
+  state = {
+    studentCode: "", level: "", modeOfEntry: "",
+    crit: CRITERIA.map(()=>({rating:null, remarks:""})),
+    overall: null
+  };
+  localStorage.removeItem('prc_draft');
+  document.getElementById('studentCode').value = '';
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));
+  document.querySelectorAll('.rate-btn').forEach(b=>b.classList.remove('sel'));
+  document.querySelectorAll('.remark-box').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.remark-toggle').forEach(t=>t.textContent = '+ add remark');
+  document.querySelectorAll('[id^="remarkText-"]').forEach(t=>t.value = '');
+  document.querySelectorAll('.crit-desc').forEach(d=>d.classList.add('open'));
+  document.querySelectorAll('[id^="toggle-"]').forEach(t=>t.textContent = 'details ▴');
+  validate();
+  document.getElementById('studentCode').focus();
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+document.getElementById('saveBtn').addEventListener('click', ()=>{
+  if(!validate()) return;
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+
+  const body = new URLSearchParams();
+  body.append('entry.'+ENTRY.studentCode, state.studentCode);
+  body.append('entry.'+ENTRY.level, state.level);
+  body.append('entry.'+ENTRY.modeOfEntry, state.modeOfEntry);
+  body.append('entry.'+ENTRY.reviewer, document.getElementById('reviewer').value);
+  body.append('entry.'+ENTRY.date, document.getElementById('reviewDate').value);
+  state.crit.forEach((c,i)=>{
+    body.append('entry.'+ENTRY.crit[i].rating, String(c.rating));
+    body.append('entry.'+ENTRY.crit[i].remarks, c.remarks || '');
+  });
+  body.append('entry.'+ENTRY.overall, String(state.overall));
+
+  fetch(FORM_ACTION, { method:'POST', mode:'no-cors', body })
+    .then(()=>{
+      bumpTally();
+      showToast('Saved ✓ ' + (state.studentCode || ''));
+      resetForm();
+      btn.textContent = 'Save & Review Next →';
+    })
+    .catch(()=>{
+      btn.disabled = false;
+      btn.textContent = 'Save & Review Next →';
+      alert('Could not save — check your connection and try again. Your entries are still here.');
+    });
+});
+
+// init
+loadPersisted();
+loadDraft();
+restoreUI();
+validate();
+</script>
+</body>
+</html>
